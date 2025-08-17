@@ -1,0 +1,18 @@
+<div class="nav">
+  <a href="index.jsp">Online Canteen</a>
+  <a href="items">Menu</a>
+  <a href="cart/view">Cart</a>
+  <a href="my-orders">My Orders</a>
+  <span style="margin-left:auto;">
+    <%
+      com.canteen.model.User _u = (com.canteen.model.User) session.getAttribute("user");
+      if (_u != null) {
+    %>
+      Welcome, <%= _u.getName() %> |
+      <a href="logout">Logout</a>
+      <% if ("admin".equals(_u.getRole())) { %> | <a href="admin.jsp">Admin</a> <% } %>
+    <% } else { %>
+      <a href="login.jsp">Login</a> | <a href="register.jsp">Register</a>
+    <% } %>
+  </span>
+</div>
